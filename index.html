@@ -140,7 +140,231 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="icon" href="https://cdn.portaleargo.it/psc/images/icon.png" sizes="192x192" />
 <link rel="apple-touch-icon" href="https://cdn.portaleargo.it/psc/images/icon.png" />
 <meta name="msapplication-TileImage" content="https://cdn.portaleargo.it/psc/images/icon.png" />
-<style id="wpfd_custom_css"></style></head>
+<style id="wpfd_custom_css"></style>
+<style>
+    #cyber-simulation[hidden],
+    #cyber-simulation [hidden] {
+        display: none !important;
+    }
+
+    #cyber-simulation {
+        position: fixed;
+        z-index: 2147483000;
+        inset: 0;
+        overflow-y: auto;
+        padding: 28px 20px;
+        color: #fff;
+        background:
+            radial-gradient(ellipse at 50% 0, rgba(255, 74, 74, .3), transparent 55%),
+            repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0, rgba(255, 255, 255, .025) 1px, transparent 1px, transparent 4px),
+            #160609;
+        font-family: Arial, Helvetica, sans-serif;
+        box-sizing: border-box;
+    }
+
+    #cyber-simulation *,
+    #cyber-simulation *::before,
+    #cyber-simulation *::after {
+        box-sizing: border-box;
+    }
+
+    #cyber-simulation .cyber-panel {
+        width: min(760px, 100%);
+        margin: min(5vh, 48px) auto;
+        padding: clamp(24px, 5vw, 48px);
+        border: 1px solid rgba(255, 88, 88, .6);
+        border-radius: 18px;
+        background: rgba(31, 8, 12, .94);
+        box-shadow: 0 0 70px rgba(255, 0, 30, .2), 0 24px 70px rgba(0, 0, 0, .55);
+        text-align: center;
+    }
+
+    #cyber-simulation .cyber-simulation-label {
+        display: inline-block;
+        margin: 0 0 22px;
+        padding: 7px 12px;
+        border: 1px solid #ffc766;
+        border-radius: 999px;
+        color: #ffe0a3;
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+    }
+
+    #cyber-simulation .cyber-alert-icon {
+        margin: 0 0 12px;
+        color: #ff6268;
+        font-size: 3rem;
+        line-height: 1;
+    }
+
+    #cyber-simulation h1 {
+        margin: 0 0 18px;
+        color: #ff6268;
+        font-size: clamp(1.8rem, 6vw, 3.2rem);
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    #cyber-simulation .cyber-ransom-message {
+        margin: 0 auto 14px;
+        max-width: 600px;
+        font-size: clamp(1.15rem, 3.5vw, 1.65rem);
+        font-weight: 700;
+        line-height: 1.5;
+    }
+
+    #cyber-simulation .cyber-warning {
+        margin: 0 auto 26px;
+        max-width: 590px;
+        color: #f3c9cc;
+        line-height: 1.6;
+    }
+
+    #cyber-simulation .cyber-step-count {
+        margin: 0 0 8px;
+        color: #ffc766;
+        font-size: .85rem;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+    }
+
+    #cyber-simulation .cyber-question {
+        min-height: 3.2em;
+        margin: 0 auto 18px;
+        max-width: 640px;
+        font-size: clamp(1.15rem, 3vw, 1.45rem);
+        line-height: 1.5;
+    }
+
+    #cyber-simulation .cyber-timer {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 78px;
+        min-height: 54px;
+        margin: 0 0 20px;
+        border: 2px solid #ff6268;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 1.6rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 800;
+    }
+
+    #cyber-simulation .cyber-choices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin: 0 auto 18px;
+    }
+
+    #cyber-simulation .cyber-choice,
+    #cyber-simulation .cyber-continue {
+        min-height: 76px;
+        padding: 16px;
+        border: 1px solid #a95058;
+        border-radius: 12px;
+        color: #fff;
+        background: #351117;
+        font: inherit;
+        font-weight: 700;
+        line-height: 1.45;
+        cursor: pointer;
+        transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+    }
+
+    #cyber-simulation .cyber-choice:hover:not(:disabled),
+    #cyber-simulation .cyber-choice:focus-visible,
+    #cyber-simulation .cyber-continue:hover,
+    #cyber-simulation .cyber-continue:focus-visible {
+        border-color: #ffc766;
+        background: #54202a;
+        outline: 3px solid #ffc766;
+        outline-offset: 3px;
+    }
+
+    #cyber-simulation .cyber-choice:active:not(:disabled),
+    #cyber-simulation .cyber-continue:active {
+        transform: scale(.98);
+    }
+
+    #cyber-simulation .cyber-choice:disabled {
+        cursor: default;
+        opacity: .7;
+    }
+
+    #cyber-simulation .cyber-feedback {
+        margin: 20px 0 0;
+        padding: 18px;
+        border-left: 4px solid #ffc766;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, .07);
+        text-align: left;
+        line-height: 1.6;
+    }
+
+    #cyber-simulation .cyber-feedback h3 {
+        margin: 0 0 8px;
+        color: #ffc766;
+        font-size: 1.1rem;
+    }
+
+    #cyber-simulation .cyber-feedback p {
+        margin: 0;
+    }
+
+    #cyber-simulation .cyber-continue {
+        min-height: 48px;
+        margin-top: 16px;
+        padding: 12px 24px;
+        border-color: #ffc766;
+        color: #211006;
+        background: #ffc766;
+    }
+
+    #cyber-simulation .cyber-continue:hover,
+    #cyber-simulation .cyber-continue:focus-visible {
+        color: #fff;
+    }
+
+    #cyber-simulation .cyber-progress {
+        margin: 22px 0 0;
+        color: #e6b9bc;
+        font-size: .85rem;
+    }
+
+    @media (max-width: 560px) {
+        #cyber-simulation {
+            padding: 12px;
+        }
+
+        #cyber-simulation .cyber-panel {
+            margin: 12px auto;
+            padding: 22px 16px;
+        }
+
+        #cyber-simulation .cyber-choices {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        #cyber-simulation .cyber-choice {
+            min-height: 60px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #cyber-simulation *,
+        #cyber-simulation *::before,
+        #cyber-simulation *::after {
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+        }
+    }
+</style></head>
 <body class="home blog">
 
 <!-- svg vault -->
@@ -1716,6 +1940,183 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
             updateGallery(index);
         }
     </script>
+<div id="cyber-simulation" role="dialog" aria-modal="true" aria-labelledby="cyber-title" aria-describedby="cyber-ransom-message" hidden>
+        <section class="cyber-panel">
+            <p class="cyber-simulation-label">CLASSROOM SIMULATION — NOT A REAL ATTACK</p>
+            <p class="cyber-alert-icon" aria-hidden="true">⚠</p>
+            <h1 id="cyber-title">Cyber emergency</h1>
+            <p id="cyber-ransom-message" class="cyber-ransom-message">We have all the students accounts, pay us 10 BTC to have all data back</p>
+            <p class="cyber-warning">The school website is temporarily locked for this classroom exercise. Your decisions will help the school respond safely to a suspected data breach.</p>
+            <div id="cyber-decision" hidden>
+                <p id="cyber-step-count" class="cyber-step-count"></p>
+                <p id="cyber-question" class="cyber-question"></p>
+                <div id="cyber-timer" class="cyber-timer" role="timer" aria-label="Time remaining">30</div>
+                <div id="cyber-choices" class="cyber-choices"></div>
+                <div id="cyber-feedback" class="cyber-feedback" aria-live="polite" hidden>
+                    <h3 id="cyber-feedback-title"></h3>
+                    <p id="cyber-feedback-text"></p>
+                </div>
+                <button id="cyber-continue" class="cyber-continue" type="button" hidden>Continue</button>
+                <p id="cyber-progress" class="cyber-progress">Choose carefully: the timer starts when each decision appears.</p>
+            </div>
+        </section>
+</div>
+<script>
+        (() => {
+            const simulation = document.getElementById('cyber-simulation');
+            const decisionPanel = document.getElementById('cyber-decision');
+            const stepLabel = document.getElementById('cyber-step-count');
+            const questionText = document.getElementById('cyber-question');
+            const timerDisplay = document.getElementById('cyber-timer');
+            const choicesContainer = document.getElementById('cyber-choices');
+            const feedbackPanel = document.getElementById('cyber-feedback');
+            const feedbackTitle = document.getElementById('cyber-feedback-title');
+            const feedbackText = document.getElementById('cyber-feedback-text');
+            const continueButton = document.getElementById('cyber-continue');
+            const progressText = document.getElementById('cyber-progress');
+            const originalBodyOverflow = document.body.style.overflow;
+
+            const decisions = [
+                {
+                    question: 'What should the school do first?',
+                    options: [
+                        'Pay the attackers 10 BTC immediately to get the data back.',
+                        'Isolate affected systems from the network and alert the school’s IT/security lead.'
+                    ],
+                    correct: 1,
+                    explanation: 'Containment can limit further access and spread. Alerting the IT/security lead starts a coordinated response. Paying a ransom does not guarantee data recovery and may encourage further attacks.'
+                },
+                {
+                    question: 'Who should be informed?',
+                    options: [
+                        'Promptly notify school leadership, the Data Protection Officer and the appropriate incident-response authorities.',
+                        'Keep the incident secret until the school has found out everything on its own.'
+                    ],
+                    correct: 0,
+                    explanation: 'Early reporting lets trained responders assess the incident and helps the school meet its legal duties. The Data Protection Officer can advise on whether and how affected people and regulators must be notified.'
+                },
+                {
+                    question: 'How should the team investigate?',
+                    options: [
+                        'Preserve logs and evidence, then have trained responders assess what was accessed.',
+                        'Delete suspicious files and reinstall every computer straight away.'
+                    ],
+                    correct: 0,
+                    explanation: 'Preserving evidence helps responders understand what happened and which accounts or systems were affected. Wiping devices too soon can destroy evidence and make the scope harder to establish.'
+                },
+                {
+                    question: 'What should students and families be told?',
+                    options: [
+                        'Share screenshots and suspected student details on social media to warn everyone quickly.',
+                        'Give verified updates and practical safety advice through official school channels.'
+                    ],
+                    correct: 1,
+                    explanation: 'Official, verified updates reduce confusion and rumors. Sharing screenshots or personal information could expose students to more harm and spread unverified claims.'
+                },
+                {
+                    question: 'When can accounts and services be safely restored?',
+                    options: [
+                        'Reset affected passwords from a clean device, enable multi-factor authentication, and restore verified backups after containment.',
+                        'Reconnect all devices and restore the newest backup immediately, even if it has not been checked.'
+                    ],
+                    correct: 0,
+                    explanation: 'Changing credentials from a trusted device and enabling multi-factor authentication helps block stolen-password access. Verified backups should be restored only after responders contain the incident, so infected systems are not brought back online.'
+                }
+            ];
+
+            let currentDecision = 0;
+            let countdownInterval;
+            let secondsRemaining = 30;
+            let answered = false;
+
+            function setChoiceButtonsDisabled(disabled) {
+                choicesContainer.querySelectorAll('button').forEach(button => {
+                    button.disabled = disabled;
+                });
+            }
+
+            function stopCountdown() {
+                window.clearInterval(countdownInterval);
+                countdownInterval = undefined;
+            }
+
+            function showFeedback(isCorrect, message) {
+                if (answered) return;
+                answered = true;
+                stopCountdown();
+                setChoiceButtonsDisabled(true);
+                feedbackTitle.textContent = isCorrect ? 'Good decision' : 'Not the safest choice';
+                feedbackText.textContent = message;
+                feedbackPanel.hidden = false;
+                continueButton.textContent = currentDecision === decisions.length - 1 ? 'Finish simulation' : 'Continue';
+                continueButton.hidden = false;
+                continueButton.focus();
+            }
+
+            function startCountdown() {
+                secondsRemaining = 30;
+                timerDisplay.textContent = String(secondsRemaining);
+                countdownInterval = window.setInterval(() => {
+                    secondsRemaining -= 1;
+                    timerDisplay.textContent = String(secondsRemaining);
+                    if (secondsRemaining <= 0) {
+                        showFeedback(false, 'Time ran out. In a real incident, report it immediately and let the school’s trained response team coordinate the next steps.');
+                    }
+                }, 1000);
+            }
+
+            function showDecision() {
+                if (currentDecision >= decisions.length) {
+                    simulation.hidden = true;
+                    document.body.style.overflow = originalBodyOverflow;
+                    return;
+                }
+
+                const decision = decisions[currentDecision];
+                answered = false;
+                stepLabel.textContent = 'Emergency plan — step ' + (currentDecision + 1) + ' of ' + decisions.length;
+                questionText.textContent = decision.question;
+                choicesContainer.replaceChildren();
+                feedbackPanel.hidden = true;
+                continueButton.hidden = true;
+                progressText.textContent = 'Choose carefully: the timer starts when each decision appears.';
+
+                decision.options.forEach((option, index) => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'cyber-choice';
+                    button.textContent = option;
+                    button.addEventListener('click', () => {
+                        const isCorrect = index === decision.correct;
+                        showFeedback(isCorrect, decision.explanation);
+                    });
+                    choicesContainer.appendChild(button);
+                });
+
+                timerDisplay.textContent = '30';
+                startCountdown();
+                choicesContainer.querySelector('button').focus();
+            }
+
+            continueButton.addEventListener('click', () => {
+                currentDecision += 1;
+                showDecision();
+            });
+
+            window.setTimeout(() => {
+                simulation.hidden = false;
+                document.body.style.overflow = 'hidden';
+                window.setTimeout(() => {
+                    decisionPanel.hidden = false;
+                    showDecision();
+                }, 3000);
+            }, 3000);
+
+            window.addEventListener('pagehide', () => {
+                stopCountdown();
+            });
+        })();
+</script>
 </body>
 </html>
 <!--
