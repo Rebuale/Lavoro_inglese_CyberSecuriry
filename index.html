@@ -151,7 +151,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     position: fixed;
     z-index: 2147483000;
     inset: 0;
-    overflow-y: auto;
+    overflow: hidden;
     padding: 28px 20px;
     color: #fff;
     background: rgba(22, 6, 9, .55);
@@ -182,7 +182,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     }
 
     #cyber-simulation .cyber-panel {
-        width: min(760px, 100%);
+        width: min(840px, 100%);
         margin: min(5vh, 48px) auto;
         padding: clamp(24px, 5vw, 48px);
         border: 1px solid rgba(255, 88, 88, .6);
@@ -2073,7 +2073,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
                     secondsRemaining -= 1;
                     timerDisplay.textContent = String(secondsRemaining);
                     if (secondsRemaining <= 0) {
-                        showFeedback(false, 'Time ran out. In a real incident, report it immediately and let the school’s trained response team coordinate the next steps.');
+                        showBlackout();
                     }
                 }, 1000);
             }
@@ -2084,7 +2084,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
                 const blackout = document.createElement('div');
                 blackout.id = 'cyber-blackout';
                 blackout.setAttribute('role', 'alert');
-                blackout.textContent = 'All data is stolen, you failed to save the school data';
+                blackout.textContent = 'All data is stolen, you failed to save the school';
                 document.body.appendChild(blackout);
                 document.body.style.overflow = 'hidden';
             }
