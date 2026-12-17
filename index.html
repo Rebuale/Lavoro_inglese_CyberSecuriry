@@ -2066,7 +2066,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
             <p class="cyber-simulation-label">DANGER - ALL THE DATA WILL BE STOLEN</p>
             <p class="cyber-alert-icon" aria-hidden="true">⚠</p>
             <h1 id="cyber-title">RANSOMWARE ATTACK</h1>
-            <p id="cyber-ransom-message" class="cyber-ransom-message">We have all the student's; accounts, pay us 10 BTC to have all data back!</p>
+            <p id="cyber-ransom-message" class="cyber-ransom-message">We have all the student's accounts, pay us 10 BTC to have all data back!</p>
             <p class="cyber-warning">The school fate depends on your decisions!</p>
             <div id="cyber-decision" hidden>
                 <p id="cyber-step-count" class="cyber-step-count"></p>
@@ -2085,8 +2085,8 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 <div id="cyber-success-toast" role="status" aria-live="polite" hidden>
         <span class="cyber-success-icon" aria-hidden="true">&#10003;</span>
         <div>
-            <strong>Hai superato il test!</strong>
-            <span>Ottimo lavoro: hai completato tutte le decisioni di sicurezza.</span>
+            <strong>You passed all the steps!</strong>
+            <span>The school is now safe because of your actions.</span>
         </div>
         <button type="button" aria-label="Chiudi messaggio">&times;</button>
 </div>
@@ -2139,14 +2139,14 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
                     incorrectExplanation: 'Deleting files and reinstalling devices immediately can destroy evidence responders need to understand what happened and which systems were affected.'
                 },
                 {
-                    question: 'What should students and families be told?',
+                    question: 'What action should the team take now to stop the ransomware from spreading?',
                     options: [
-                        'Share screenshots and suspected student details on social media to warn everyone quickly.',
-                        'Give verified updates and practical safety advice through official school channels.'
+                        'Disable compromised accounts and block the malicious network activity.',
+                        'Keep all accounts active and allow employees to continue using shared devices.'
                     ],
-                    correct: 1,
-                    explanation: 'Official, verified updates reduce confusion and rumors. Sharing screenshots or personal information could expose students to more harm and spread unverified claims.',
-                    incorrectExplanation: 'Posting screenshots or suspected student details can expose personal information, cause further harm and spread claims that have not been verified.'
+                    correct: 0,
+                    explanation: 'Disabling compromised accounts and blocking malicious network activity can stop the attacker from moving to other systems.',
+                    incorrectExplanation: 'Keeping compromised accounts active or allowing continued use of shared devices gives the ransomware more opportunities to spread.'
                 },
                 {
                     question: 'When can accounts and services be safely restored?',
@@ -2212,7 +2212,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 
                 const title = document.createElement('h2');
                 title.id = 'cyber-blackout-title';
-                title.textContent = 'Simulation failed';
+                title.textContent = 'You failed';
                 blackout.setAttribute('aria-labelledby', title.id);
 
                 const message = document.createElement('p');
@@ -2315,7 +2315,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
                     decisionPanel.hidden = false;
                     showDecision();
                 }, 3000);
-            }, 6000);
+            }, 10000);
 
             window.addEventListener('pagehide', () => {
                 stopCountdown();
